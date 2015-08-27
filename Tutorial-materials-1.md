@@ -72,8 +72,6 @@ This set of nodes allows the creation, calibration, storage and querying of loca
 
 * Install dependencies
 
-You need to get the following packages:
-
 ```
 sudo apt-get install sudo apt-get install ros-indigo-semantic-map-launcher
 ```
@@ -94,10 +92,11 @@ mkdir ~/.semanticMap/
 
 
 
-* Run dependencies (see above as you might have done this already in the previous topological map tutorial):
+* Run dependencies:
+
+Please make sure you are still running the components from the previous tutorial (mongo_db, simulator or robot, 2d_navigation, topological navigation, head_camera, etc). In addition, please start: 
 
 ```
-roslaunch mongodb_store mongodb_store.launch db_path:=$HOME/mongodb_lamor
 rosrun scitos_ptu ptu_action_server_metric_map.py
 ```
 
@@ -107,7 +106,8 @@ rosrun scitos_ptu ptu_action_server_metric_map.py
 roslaunch strands_morse generate_camera_topics.launch
 ```
 
-* System nodes:
+* System nodes (note that this command starts all the relevant  nodes, and you should not start any other nodes when moving on to the next sections):
+
 ```
 roslaunch semantic_map_launcher semantic_map.launch
 ```
@@ -126,7 +126,7 @@ The underlying data used by the nodes in this package is obtained by performing 
 
 ### Operation
 
-To start a sweep use the `do_sweep` action server:
+Prior to starting a sweep, please make sure you are well localized on the map (you can do this by looking at your robot's position in Rviz). To start a sweep use the `do_sweep` action server:
 ```
 rosrun actionlib axclient.py /do_sweep
 ```
