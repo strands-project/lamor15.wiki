@@ -97,7 +97,7 @@ mkdir ~/.semanticMap/
 * Run dependencies:
 
 ```
-roslaunch mongodb_store mongodb_store.launch
+roslaunch mongodb_store mongodb_store.launch db_path:=$HOME/mongodb_lamor
 rosrun scitos_ptu ptu_action_server_metric_map.py
 ```
 
