@@ -68,6 +68,8 @@ Local metric map / semantic map
 
 This set of nodes allows the creation, calibration, storage and querying of local metric maps as well as the detected dynamic elements. Recorded data is stored in `~/.semanticMap/` and the number of observations stored for each waypoint can be specified as a launch file parameter, as well as whether the observations should be stored in mongodb. Detailed information about how the individual nodes function, input/output topics and a parameters can be found in the corresponding readme files.  
 
+**You cannot run this part of the tutorial in *fast-mode* (wireframe) simulation. You need the full simulation. Please either work with someone who has it running or use the provided desktop machines**
+
 ### Start all the components
 
 * Install dependencies
@@ -100,7 +102,7 @@ Please make sure you are still running the components from the previous tutorial
 rosrun scitos_ptu ptu_action_server_metric_map.py
 ```
 
-* if you are running in simulation, you need to emulate the RGBD cameras correctly using this command:
+* if you are running in simulation, you need to emulate the RGBD cameras correctly using this command (note that you *cannot* run the local metric mapping if you are using the *fast-mode* (wireframe) simulation, as you won't have the camera topics needed):
 
 ```
 roslaunch strands_morse generate_camera_topics.launch
