@@ -94,11 +94,17 @@ mkdir ~/.semanticMap/
 
 
 
-* Run dependencies:
+* Run dependencies (see above as you might have done this already in the previous topological map tutorial):
 
 ```
 roslaunch mongodb_store mongodb_store.launch db_path:=$HOME/mongodb_lamor
 rosrun scitos_ptu ptu_action_server_metric_map.py
+```
+
+* if you are running in simulation, you need to emulate the RGBD cameras correctly using this command:
+
+```
+roslaunch strands_morse generate_camera_topics.launch
 ```
 
 * System nodes:
