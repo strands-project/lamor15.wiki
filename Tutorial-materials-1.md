@@ -430,3 +430,24 @@ A number of datasets (in the formats described above) have been collected during
 ```
 https://strands.pdc.kth.se/public/
 ```
+# Debugging / troubleshooting
+
+### Bad / incorect dynamic clusters
+
+If for some reason (i.e. poor registration) the meta-rooms have diverged, the reported dynamic clusters will not be correct. In that case, use the `ClearMetaroomService` service to reset the meta-rooms:
+
+This service resets the Meta-Rooms at specific waypoints.
+
+Message type:
+```
+string[] waypoint_id
+bool initialize
+---
+```
+If initialize is set to `True`, the Meta-Rooms at the specific waypoints are re-initialized with the latest observations collected at those waypoints. Otherwise, the Meta-Rooms are just deleted. 
+
+### Crashes
+
+In case there are issues (i.e. nodes crashing) and restarting the nodes does not solve the problems, you can try deleting the data stored in `~/.semanticMap`. Note that this operation cannot be undone, and that data will be lost (if you want to keep that data be sure to move it somewhere else). 
+
+If the issues are still not solved, delete the data logged in `mongo_db` in the `metric_maps` database (using e.g. `robomongo`). 
