@@ -41,7 +41,7 @@ You will be working together in the team to implement one of a number of [[possi
 * Learning Objectives for the day: 
   1. schedule task
   1. creating routines
-* [[Lecture materials 2](scheduling-tutorial.pdf)
+* [Lecture materials 2](scheduling-tutorial.pdf)
 * [Tutorial materials 2](https://github.com/strands-project/strands_executive/blob/hydro-release/strands_executive_tutorial/doc/tutorial.md)
 * Social event: Football, badminton, and table tennis at the [sports centre](https://goo.gl/maps/VwPcK) starting from 19.00. Please dress to the occasion.
 
