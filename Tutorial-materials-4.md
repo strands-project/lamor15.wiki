@@ -162,6 +162,122 @@ QTC comes in many different variants. Here we will focus on two of them:
 
 See [slides](https://docs.google.com/presentation/d/1AaWjZiCZJ6Ifodrce542cdcqc7NAFcYhLLAJ4iQOVp8/pub?start=true&loop=false&delayms=3000) for recap of tutorial and brief overview of how it works.
 
+### Online QSR creator
+
+In this tutorial we aim at creating a ROS node that creates QTC state chains using the qsr_lib. The two agents we'll be using will be the robot and the simulated human.
+
+To start your simulation with the human:
+
+* Make sure there is no tmux session running: `tmux ls` should not show any results.
+* Update the lamor repository: `git pull`
+* Run the human simulation file: `rosrun lamor_bringup sim_human_start.sh`
+* Tab 0 start roscore and htop automatically
+* Switch to tab 1 `Ctrl + b, 1` and start the datacentre
+* Switch to tab 2 `Ctrl + b, 2` and start the simaulation. The default environemt is the fast one. If you want the full experience run it with `env:=uol_bl_human` instead.
+* Switch to tab 3 `Ctrl + b, 3` and start the navigation. Don't forget to specify your map `map:=<my_map>` and topological map `topological_map:=<my_topo_map>`
+* Switch to tab 4 `Ctrl + b, 4` and start the people tracker emulator.
+* Switch to tab 5 `Ctrl + b, 5` and start the qsr_lib ros server.
+
+To visualise the results, start rviz and in addition to the map and robot model, add a `MarkerArray`: `/people_tracker/marker_array` and a `PoseArray`: `/people_tracker/pose_array`
+
+Now, we'll start with our node. The complete example can be found [here]() *Link to come after tutorial*
+
+**The most important parts explained:**
+
+* Create a new package:
+
+ ```
+catkin_create_package online_qsr_creator rospy geometry_msgs bayes_people_tracker qsr_lib
+ ```
+
+* Getting all the correct imports:
+
+ ```python
+import rospy
+from geometry_msgs.msg import Pose
+from bayes_people_tracker.msg import PeopleTracker
+from qsrlib_io.world_trace import Object_State, World_Trace
+from qsrlib_ros.qsrlib_ros_client import QSRlib_ROS_Client
+from qsrlib.qsrlib import QSRlib_Request_Message
+try:
+    import cPickle as pickle
+except:
+    import pickle
+ ```
+
+* Setting the correct parameters for QTC:
+
+ ```python
+__parameters = {"qtcs": { # Namespace
+        "validate": True, # Create valid state chains
+        "no_collapse": False, # Collapse similar states
+        "quantisation_factor": 0.01
+    }, "for_all_qsrs": { # Global namespace
+            "qsrs_for": [("human","robot")] # Compute QSR for pair human robot only
+    }}
+ ```
+
+* Getting the robot pose:
+
+ ```python
+# Robot pose is set in a separate callback because it is not stamped and cannot be synchronised
+def robot_cb(self, msg):
+    self.robot_pose = msg
+ ```
+
+* The human callback:
+
+ ```python
+    def ppl_cb(self, msg):
+        self.__buffer["human"].append(msg.poses[0])
+        self.__buffer["robot"].append(self.robot_pose)
+
+        # QTC needs at least two instances in time to work
+        ob = []
+        if len(self.__buffer["human"]) > 1:
+            # Creating the world trace for both agents over all timestamps
+            world = World_Trace()
+            for idx, (human, robot) in enumerate(zip(self.__buffer["human"], self.__buffer["robot"])):
+                ob.append(Object_State(
+                    name="human",
+                    timestamp=idx,
+                    x=human.position.x,
+                    y=human.position.y
+                ))
+                ob.append(Object_State(
+                    name="robot",
+                    timestamp=idx,
+                    x=robot.position.x,
+                    y=robot.position.y
+                ))
+
+            world.add_object_state_series(ob)
+
+            # Creating the qsr_lib request message
+            qrmsg = QSRlib_Request_Message(
+                which_qsr="qtcbs",
+                input_data=world,
+                dynamic_args=self.__parameters
+            )
+            cln = QSRlib_ROS_Client()
+            req = cln.make_ros_request_message(qrmsg)
+            res = cln.request_qsrs(req)
+            out = pickle.loads(res.data)
+
+            # Printing the result, publishing might be more useful though ;)
+            qsr_array = []
+            for t in out.qsrs.get_sorted_timestamps():
+                for k, v in out.qsrs.trace[t].qsrs.items():
+                    qsr_array.append(v.qsr.values()[0])
+
+            print qsr_array
+
+        rospy.sleep(0.3) # Worst smoothing ever, I'm sure you can do better
+ ```
+
+ Have a look at the [usage example](https://github.com/strands-project/strands_qsr_lib/wiki/Usage) for a more detailled explanaition. If you are looking into developing your own QSR, please refer to the [guide for developers](https://github.com/strands-project/strands_qsr_lib/wiki/For-QSR-developers).
+
+
 # References
 
 [Chen, J., Cohn, A. G., Liu, D., Wang, S., Ouyang, J., & Yu, Q. (2013). A survey of qualitative spatial representations. The Knowledge Engineering Review, 30(01), 106-136.](wiki/QSRs_survey.pdf)
