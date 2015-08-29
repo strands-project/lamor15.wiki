@@ -282,6 +282,8 @@ def robot_cb(self, msg):
 
 # References
 
-[Chen, J., Cohn, A. G., Liu, D., Wang, S., Ouyang, J., & Yu, Q. (2013). A survey of qualitative spatial representations. The Knowledge Engineering Review, 30(01), 106-136.](wiki/QSRs_survey.pdf)
-[Dondrup, C.; Bellotto, N.; Jovan, F; Hanheide, M. (2015). Real-time multisensor people tracking for human-robot spatial interaction. In: Workshop on Machine Learning for Social Robotics at International Conference on Robotics and Automation (ICRA)](wiki/tracker_paper.pdf)
-[Dondrup, C.; Bellotto, N.; Hanheide, M.; Eder, K.; Leonards, U. (2015). A Computational Model of Human-Robot Spatial Interactions Based on a Qualitative Trajectory Calculus. In: Robotics 2015, 4, 63-102.](wiki/qtc_paper.pdf)
+[Chen, J., Cohn, A. G., Liu, D., Wang, S., Ouyang, J., & Yu, Q. (2013). A survey of qualitative spatial representations. The Knowledge Engineering Review, 30(01), 106-136.](QSRs_survey.pdf)
+
+[Dondrup, C.; Bellotto, N.; Jovan, F; Hanheide, M. (2015). Real-time multisensor people tracking for human-robot spatial interaction. In: Workshop on Machine Learning for Social Robotics at International Conference on Robotics and Automation (ICRA)](tracker_paper.pdf)
+
+[Dondrup, C.; Bellotto, N.; Hanheide, M.; Eder, K.; Leonards, U. (2015). A Computational Model of Human-Robot Spatial Interactions Based on a Qualitative Trajectory Calculus. In: Robotics 2015, 4, 63-102.](qtc_paper.pdf)
