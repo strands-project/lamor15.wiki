@@ -169,7 +169,7 @@ In this tutorial we aim at creating a ROS node that creates QTC state chains usi
 To start your simulation with the human:
 
 * Make sure there is no tmux session running: `tmux ls` should not show any results.
-* Update the lamor repository: `git pull`
+* Update the lamor repository: `git pull` and your installation: `sudo apt-get update`, `sudo apt-get upgrade`
 * Run the human simulation file: `rosrun lamor_bringup sim_human_start.sh`
 * Tab 0 start roscore and htop automatically
 * Switch to tab 1 `Ctrl + b, 1` and start the datacentre
@@ -181,6 +181,8 @@ To start your simulation with the human:
 To visualise the results, start rviz and in addition to the map and robot model, add a `MarkerArray`: `/people_tracker/marker_array` and a `PoseArray`: `/people_tracker/pose_array`
 
 Now, we'll start with our node. The complete example can be found [here]() *Link to come after tutorial*
+
+Python editor suggestions: [Spyder](https://pythonhosted.org/spyder/), [fisa-dev plugin package for vim](https://github.com/fisadev/fisa-vim-config), [sublime](http://www.sublimetext.com/)
 
 **The most important parts explained:**
 
@@ -281,3 +283,4 @@ def robot_cb(self, msg):
 # References
 
 [Chen, J., Cohn, A. G., Liu, D., Wang, S., Ouyang, J., & Yu, Q. (2013). A survey of qualitative spatial representations. The Knowledge Engineering Review, 30(01), 106-136.](wiki/QSRs_survey.pdf)
+[Dondrup, C.; Bellotto, N.; Jovan, F; Hanheide, M. (2015). Real-time multisensor people tracking for human-robot spatial interaction. In: Workshop on Machine Learning for Social Robotics at International Conference on Robotics and Automation (ICRA)](wiki/tracker_paper.pdf)
