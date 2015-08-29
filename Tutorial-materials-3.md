@@ -94,8 +94,9 @@ Check the file `/etc/openni/GlobalDefaults.ini`, set `UsbInterface=2` (i.e. BULK
 # Object recognition
 With the models created above you can now call the object recognition service within the STRANDS system.
 
-Start the object recogniser
+Start the object recogniser on the side PC with the head camera attached. To do this, you must SSH into the side PC *without* X forwarding then run:
 ```
+export DISPLAY=:0
 roslaunch singleview_object_recognizer recognition_service.launch
 ```
 There are some parameters to set in the launch file:
