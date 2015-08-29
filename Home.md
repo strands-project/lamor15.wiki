@@ -59,8 +59,10 @@ You will be working together in the team to implement one of a number of [[possi
   1. using and customising the people tracker
   1. using the qsr_lib to generate QSRs of arbitrary objects offline
   1. adding a new QSR to the qsr_lib
-  1. using the online_qtc_creator and understanding QTC
-  1. creating a node that generates QRSs between people
+  1. understanding QTC and writing an online qtc creator for robot and a human
+* Hacking tasks: 
+  * creating a node that generates QRSs between people, or objects
+  * creating your own QSR in the lbrary
 * [[Lecture materials 4]]
 * [[Tutorial materials 4]]
 * Social event: Self organised night out to explore the city's night life.
