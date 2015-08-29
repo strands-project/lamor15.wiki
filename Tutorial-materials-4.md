@@ -8,6 +8,8 @@ A short video explaining how it works, can be found [here](https://www.youtube.c
 
 ### Using the emulator in simulation
 
+*These are generic instructions, please see descriptions at the bottom of the page on how to use the provided tmux script. *
+
 Starting the people tracker emulator in simulation requires the simulator to be running a human environment:
 
 ```
@@ -24,7 +26,7 @@ for the fast wireframe mode. In the fast mode, the human can be seen everywhere 
 In addition to the simulator, run the navigation
 
 ```
-roslaunch strands_morse uol_bl_nav2d.launch
+roslaunch lamor_bringup uol_bl_nav2d.launch
 ```
 
 When both of are running, you can launch the emulator:
