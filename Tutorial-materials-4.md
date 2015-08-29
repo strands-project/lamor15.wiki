@@ -148,6 +148,24 @@ pos.z
 ```
 The message is parsed for all occurrences of the `pos` identifier and the result is published as a `PoseArray`.
 
+### Make the robot look at you
+
+There is an easy way to see if the tracker is working, just make the robot look at you when its camera picks you up.
+Start the strands gazing node:
+
+```
+rosrun strands_gazing gaze_at_pose
+```
+
+This creates an action server that needs a runtime in seconds (0 for inf) and a topic name on which a single pose is published:
+
+```
+rosrun actionlib axclient.py /gaze_at_pose
+```
+
+As a topic use: `/upper_body_detector/closest_bounding_box_centre` and set the time to 0. Once started, the robot should look at the closest person in front of its camera and also blink occasionally.
+
+
 ## QTC and online qtc creation
 
 QTC comes in many different variants. Here we will focus on two of them:
@@ -174,9 +192,10 @@ To start your simulation with the human:
 * Tab 0 start roscore and htop automatically
 * Switch to tab 1 `Ctrl + b, 1` and start the datacentre
 * Switch to tab 2 `Ctrl + b, 2` and start the simaulation. The default environment is the fast one. If you want the full experience run it with `env:=uol_bl_human` instead.
-* Switch to tab 3 `Ctrl + b, 3` and start the navigation. Don't forget to specify your map `map:=<my_map>` and topological map `topological_map:=<my_topo_map>`
-* Switch to tab 4 `Ctrl + b, 4` and start the people tracker emulator.
-* Switch to tab 5 `Ctrl + b, 5` and start the qsr_lib ros server.
+* Switch to tab 3 `Ctrl + b, 3` and start the 2d navigation. Don't forget to specify your map `map:=<my_map>`
+* Switch to tab 4 `Ctrl + b, 4` and start the topological navigation. Don't forget to specify your topological map `dataset:=<my_topo_map>`
+* Switch to tab 5 `Ctrl + b, 5` and start the people tracker emulator.
+* Switch to tab 6 `Ctrl + b, 6` and start the qsr_lib ros server.
 
 To visualise the results, start rviz and in addition to the map and robot model, add a `MarkerArray`: `/people_tracker/marker_array` and a `PoseArray`: `/people_tracker/pose_array`
 
