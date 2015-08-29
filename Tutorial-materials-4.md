@@ -187,7 +187,7 @@ Now, we'll start with our node. The complete example can be found [here]() *Link
 * Create a new package:
 
  ```
-catkin_create_package online_qsr_creator rospy geometry_msgs bayes_people_tracker qsr_lib
+catkin_create_pkg online_qsr_creator rospy geometry_msgs bayes_people_tracker qsr_lib
  ```
 
 * Getting all the correct imports:
