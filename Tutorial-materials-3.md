@@ -7,6 +7,7 @@ This tutorial requires installation of a specific vision library, which is part 
 This library is part of the STRANDS repositories 'https://github.com/strands-project/v4r'. The library itself is independent of ROS, so it is built outside ROS catkin. There are wrappers for ROS 'https://github.com/strands-project/v4r_ros_wrappers', which can then be placed inside the normal catkin workspace.
 
 ## Dependencies
+* openni drivers: `sudo apt-get install libopenni-dev libopenni-sensor-primesense0`
 * Qt 4 (http://qt-project.org/): `sudo apt-get install libqt4-dev`
 * Boost (http://www.boost.org/): comes with ubuntu
 * Point Cloud Library 1.7.x (http://pointclouds.org/): comes with ROS

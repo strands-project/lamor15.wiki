@@ -53,9 +53,9 @@ In the following the most important parameters:
 ### Provided output
 
 The tracker publishes the following:
-* `pose`: A `geometry_msgs/PoseStamped` for the clostes person. Orientations are based on velocity and therefore undefined for stationary people.
+* `pose`: A `geometry_msgs/PoseStamped` for the closets person. Orientations are based on velocity and therefore undefined for stationary people.
 * `pose_array`: A `geometry_msgs/PoseArray` for all detections. Orientations are based on velocity and therefore undefined for stationary people.
-* `people`: A `people_msgs/People` for all detections. Can be used for layerd costmaps.
+* `people`: A `people_msgs/People` for all detections. Can be used for layered costmaps.
 * `marker_array`: A `visualization_msgs/MarkerArray` showing little stick figures for every detection. Figures are orient according to the direction of velocity.
 * `positions`: A `bayes_people_tracker/PeopleTracker` message. See below. 
 
@@ -173,7 +173,7 @@ To start your simulation with the human:
 * Run the human simulation file: `rosrun lamor_bringup sim_human_start.sh`
 * Tab 0 start roscore and htop automatically
 * Switch to tab 1 `Ctrl + b, 1` and start the datacentre
-* Switch to tab 2 `Ctrl + b, 2` and start the simaulation. The default environemt is the fast one. If you want the full experience run it with `env:=uol_bl_human` instead.
+* Switch to tab 2 `Ctrl + b, 2` and start the simaulation. The default environment is the fast one. If you want the full experience run it with `env:=uol_bl_human` instead.
 * Switch to tab 3 `Ctrl + b, 3` and start the navigation. Don't forget to specify your map `map:=<my_map>` and topological map `topological_map:=<my_topo_map>`
 * Switch to tab 4 `Ctrl + b, 4` and start the people tracker emulator.
 * Switch to tab 5 `Ctrl + b, 5` and start the qsr_lib ros server.
@@ -275,7 +275,7 @@ def robot_cb(self, msg):
         rospy.sleep(0.3) # Worst smoothing ever, I'm sure you can do better
  ```
 
- Have a look at the [usage example](https://github.com/strands-project/strands_qsr_lib/wiki/Usage) for a more detailled explanaition. If you are looking into developing your own QSR, please refer to the [guide for developers](https://github.com/strands-project/strands_qsr_lib/wiki/For-QSR-developers).
+ Have a look at the [usage example](https://github.com/strands-project/strands_qsr_lib/wiki/Usage) for a more detailed explanation. If you are looking into developing your own QSR, please refer to the [guide for developers](https://github.com/strands-project/strands_qsr_lib/wiki/For-QSR-developers).
 
 
 # References
