@@ -43,6 +43,8 @@ Starting the people tracker on the robot is as easy as running:
 roslaunch perception_people_launch people_tracker_robot.launch machine:=$HEAD_PC user:=lamor
 ```
 
+This is already provided on tab 6 of your robot tmux.
+
 In the following the most important parameters:
 
 * `machine` _default = localhost_: Determines on which machine this node should run. Ideally this machine should be connected to the Asus Xtion it uses. Use `machine:=$HEAD_PC`
