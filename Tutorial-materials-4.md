@@ -22,7 +22,7 @@ for the full simulation or
 roslaunch strands_morse uol_bl_morse.launch env:=uol_bl_human_fast
 ```
 
-for the fast wireframe mode. In the fast mode, the human can be seen everywhere in the environment, whereas in the normal mode the robot can only see the human when its camera can see it.
+for the fast wireframe mode. In the fast mode, the human can be seen everywhere in the environment, whereas in the normal mode the robot can only see the human when its camera can see it. The human can be moved via the `W,A,S,D` keys (press `F5` to toggle between moving the camera and human) or automatically via publishing command velocities as a `geometry_msgs/Twist` message to `/human/motion`. Have a look at [[Working with the STRANDS robots]] for more hotkeys.
 In addition to the simulator, run the navigation
 
 ```
