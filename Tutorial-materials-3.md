@@ -5,7 +5,7 @@ This tutorial requires installation of a specific vision library, which is part 
 
 # The V4R (Vision for Robotics) library
 
-** This is now released as Ubuntu packages as well, so there should be no need to install this from source as detailed below. Just install with `sudo apt-get install ros-indigo-v4r-ros-wrappers` and you should be ready to go!**
+**This is now released as Ubuntu packages as well, so there should be no need to install this from source as detailed below. Just install with `sudo apt-get install ros-indigo-v4r-ros-wrappers` and you should be ready to go!**
 
 
 This library is part of the STRANDS repositories 'https://github.com/strands-project/v4r'. The library itself is independent of ROS, so it is built outside ROS catkin. There are wrappers for ROS 'https://github.com/strands-project/v4r_ros_wrappers', which can then be placed inside the normal catkin workspace.
