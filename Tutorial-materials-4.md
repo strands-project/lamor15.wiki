@@ -197,7 +197,7 @@ To start your simulation with the human:
 * Switch to tab 2 `Ctrl + b, 2` and start the simaulation. The default environment is the fast one. If you want the full experience run it with `env:=uol_bl_human` instead.
 * Switch to tab 3 `Ctrl + b, 3` and start the 2d navigation. Don't forget to specify your map `map:=<my_map>`
 * Switch to tab 4 `Ctrl + b, 4` and start the topological navigation. Don't forget to specify your topological map `dataset:=<my_topo_map>`
-* Switch to tab 5 `Ctrl + b, 5` and start the people tracker emulator.
+* Switch to tab 5 `Ctrl + b, 5` and start the people tracker emulator. *You might have to install this component manually: `sudo apt-get install ros-indigo-people-tracker-emulator`. I opened an issue to fix this already.*
 * Switch to tab 6 `Ctrl + b, 6` and start the qsr_lib ros server.
 
 To visualise the results, start rviz and in addition to the map and robot model, add a `MarkerArray`: `/people_tracker/marker_array` and a `PoseArray`: `/people_tracker/pose_array`
