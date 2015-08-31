@@ -2,7 +2,7 @@
 
 ## Human tracking
 
-The STRANDS project uses a Kalman Filter based human tracker that provides you with the `x,y,theta` position of the humans and their velocity vector. The tracker can be found here: https://github.com/strands-project/strands_perception_people/tree/indigo-devel/bayes_people_tracker
+The STRANDS project uses a Kalman Filter based human tracker that provides you with the `x,y,theta` position of the humans and their velocity vector. The tracker can be found here: https://github.com/strands-project/strands_perception_people/tree/indigo-devel/bayes_people_tracker and the whole framework can be installed via `apt-get install ros-indigo-strands-perception-people` or found on github at: https://github.com/strands-project/strands_perception_people
 
 A short video explaining how it works, can be found [here](https://www.youtube.com/watch?v=zdnvhQU1YNo).
 
