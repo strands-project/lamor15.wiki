@@ -50,7 +50,7 @@ You will be working together in the team to implement one of a number of [[possi
   1. Modelling 3D objects
   2. Modelling object recogniser performance
   3. Searching for objects in the environment
-* [[Lecture materials 3]]
+* [Lecture materials 3](lamor2015-lecture-zillich.pdf)
 * [[Tutorial materials 3]]
 * Social event: Social dinner at the [Wig & Mitre](https://goo.gl/maps/MwOz6) starting 19.00. The distance might seem short but includes a rather steep hill, please allow some extra time for that.
 
