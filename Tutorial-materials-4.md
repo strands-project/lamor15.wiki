@@ -202,7 +202,7 @@ To start your simulation with the human:
 
 To visualise the results, start rviz and in addition to the map and robot model, add a `MarkerArray`: `/people_tracker/marker_array` and a `PoseArray`: `/people_tracker/pose_array`
 
-Now, we'll start with our node. The complete example can be found [here]() *Link to come after tutorial*
+Now, we'll start with our node. The complete example can be found [here](https://github.com/strands-project/lamor15/tree/master/online_qsr_creator)
 
 Python editor suggestions: [Spyder](https://pythonhosted.org/spyder/), [fisa-dev plugin package for vim](https://github.com/fisadev/fisa-vim-config), [sublime](http://www.sublimetext.com/)
 
