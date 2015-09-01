@@ -63,7 +63,7 @@ You will be working together in the team to implement one of a number of [[possi
 * Hacking tasks: 
   * creating a node that generates QRSs between people, or objects
   * creating your own QSR in the lbrary
-* [[Lecture materials 4]]
+* [Lecture materials 4](lecture4.pdf)
 * [[Tutorial materials 4]]
 * Social event: Self organised night out to explore the city's night life.
 
