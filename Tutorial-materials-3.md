@@ -189,3 +189,5 @@ IAPR International Conference on Machine Vision Applications (MVA), Tokyo, Japan
 4. A. Aldoma Buchaca, F. Tombari, J. Prankl, A. Richtsfeld, L. di Stefano, M. Vincze, Multimodal Cue Integration through Hypotheses Verification for RGB-D Object Recognition and 6DOF Pose Estimation. IEEE International Conference on Robotics and Automation (ICRA), 2013.
 
 5. J. Prankl, T. Mörwald, M. Zillich, M. Vincze, Probabilistic Cue Integration for Real-time Object Pose Tracking. Proc. International Conference on Computer Vision Systems (ICVS). 2013.
+
+For further information check out [this site](http://www.acin.tuwien.ac.at/forschung/v4r/software-tools/rtm).
