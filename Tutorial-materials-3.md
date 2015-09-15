@@ -1,13 +1,6 @@
 # Overview
 In this tutorial you will learn how to recognise trained 3D object models. You will first model objects by rotating them in front of an RGB-D camera. These objects can then be recognised by a recognition component via a ROS service call. You will also learn how much you can (or can't) trust recogniser responses.
 
-
-J. Prankl, A. Aldoma Buchaca, A. Svejda, M. Vincze, RGB-D Object Modelling for Object Recognition and Tracking. IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2015.
-
-A. Aldoma Buchaca, F. Tombari, J. Prankl, A. Richtsfeld, L. di Stefano, M. Vincze, Multimodal Cue Integration through Hypotheses Verification for RGB-D Object Recognition and 6DOF Pose Estimation. IEEE International Conference on Robotics and Automation (ICRA), 2013.
-
-J. Prankl, T. Mörwald, M. Zillich, M. Vincze, Probabilistic Cue Integration for Real-time Object Pose Tracking. Proc. International Conference on Computer Vision Systems (ICVS). 2013.
-
 This tutorial requires installation of a specific vision library, which is part of the STRANDS repositories.
 
 # The V4R (Vision for Robotics) library
@@ -178,3 +171,21 @@ terminate called after throwing an instance of 'flann::FLANNException'
 log file: /home/mz/.ros/log/61fb16b8-4afc-11e5-801d-503f56004d09/recognition_service-2*.log
 ```
 locate the file `sift_flann.idx`, probably right in your catkin workspace or in `~/.ros`, and remove it.
+
+# Reference
+
+When referencing this work, pleace cite:
+
+1. J. Prankl, A. Aldoma Buchaca, A. Svejda, M. Vincze, RGB-D Object Modelling for Object Recognition and Tracking. IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), 2015.
+
+2. Thomas Fäulhammer, Aitor Aldoma, Michael Zillich and Markus Vincze
+Temporal Integration of Feature Correspondences For Enhanced Recognition in Cluttered And Dynamic Environments
+IEEE International Conference on Robotics and Automation (ICRA), Seattle, WA, USA, 2015.
+
+3. Thomas Fäulhammer, Michael Zillich and Markus Vincze
+Multi-View Hypotheses Transfer for Enhanced Object Recognition in Clutter,
+IAPR International Conference on Machine Vision Applications (MVA), Tokyo, Japan, 2015.
+
+4. A. Aldoma Buchaca, F. Tombari, J. Prankl, A. Richtsfeld, L. di Stefano, M. Vincze, Multimodal Cue Integration through Hypotheses Verification for RGB-D Object Recognition and 6DOF Pose Estimation. IEEE International Conference on Robotics and Automation (ICRA), 2013.
+
+5. J. Prankl, T. Mörwald, M. Zillich, M. Vincze, Probabilistic Cue Integration for Real-time Object Pose Tracking. Proc. International Conference on Computer Vision Systems (ICVS). 2013.
