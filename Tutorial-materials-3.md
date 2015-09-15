@@ -172,7 +172,7 @@ log file: /home/mz/.ros/log/61fb16b8-4afc-11e5-801d-503f56004d09/recognition_ser
 ```
 locate the file `sift_flann.idx`, probably right in your catkin workspace or in `~/.ros`, and remove it.
 
-# Reference
+# References
 
 When referencing this work, pleace cite:
 
