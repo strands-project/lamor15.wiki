@@ -1,3 +1,9 @@
+## For an up-to-date tutorial please check out 'https://github.com/strands-project/v4r_ros_wrappers/blob/master/Tutorial.md'
+
+
+
+---
+
 # Overview
 In this tutorial you will learn how to recognise trained 3D object models. You will first model objects by rotating them in front of an RGB-D camera. These objects can then be recognised by a recognition component via a ROS service call. You will also learn how much you can (or can't) trust recogniser responses.
 
