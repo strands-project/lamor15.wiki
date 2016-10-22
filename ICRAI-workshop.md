@@ -20,14 +20,14 @@
 
     ```export TURTLEBOT_GAZEBO_WORLD_FILE=/opt/ros/indigo/share/turtlebot_gazebo/empty.world```
 
-  1. Lanzar la simulación:
+  1. Launch Simulation:
 
     ```roslaunch turtlebot_gazebo turtlebot_world.launch world_file:=$(rospack find turtlebot_gazebo)/worlds/empty.world```
 
-  1. Lanzar RVIZ:
+  1. Launch RVIZ:
 
     ```roslaunch turtlebot_rviz_launchers view_robot.launch```
 
-  1. Mover el robot con teclado:
+  1. Keyboard teleop:
 
     ```roslaunch kobuki_keyop keyop.launch```
