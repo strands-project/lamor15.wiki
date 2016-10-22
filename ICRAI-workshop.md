@@ -26,8 +26,46 @@
 
   1. Launch RVIZ:
 
-    ```roslaunch turtlebot_rviz_launchers view_robot.launch```
+    ``` rosrun rviz rviz ```
 
   1. Keyboard teleop:
 
-    ```roslaunch kobuki_keyop keyop.launch```
+    ``` roslaunch kobuki_keyop keyop.launch ```
+
+
+
+## 2. Create 2D Map
+
+  1. run gmapping after all steps in 2:
+
+    ``` rosrun gmapping slam_gmapping ```
+
+
+## 2. Navigate using Move_base:
+
+  1. simple version:
+
+    ``` roslaunch turtlebot_navigation amcl_demo.launch map_file:=/my_2dmap.yaml ```
+
+  1. check link:
+    ``` http://wiki.ros.org/turtlebot_navigation/Tutorials/Autonomously%20navigate%20in%20a%20known%20map ```
+
+## 2. Create Topological Map
+
+TOM check this also needs to be running https://github.com/LCAS/Rusty/blob/indigo-devel/rusty_simulation/scripts/robot_pose_publisher.py
+
+  1. Launch MongoDB:
+
+    ``` roslaunch mongodb_store mongodb_store.launch db_path:=/path/to/mongodb ```
+
+  1. Launch Topological Navigation:
+
+    ``` roslaunch topological_navigation topological_navigation_empty_map.launch map:=Name_of_your_map ```
+
+  1. Launch RVIz:
+
+  1. Add Interactive markers to edit your map
+
+
+
+
